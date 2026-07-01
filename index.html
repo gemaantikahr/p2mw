@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Pengguna & Alur — Website P2MW UHT</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f7f6f2; color: #1a1a19; line-height: 1.6;
+  padding: 28px 20px; max-width: 920px; margin: 0 auto;
+}
+h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+.sub { color: #6b6a64; font-size: 14px; margin-bottom: 24px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.tab {
+  border: 1px solid #dcdad2; background: #fff; border-radius: 10px;
+  padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px; transition: all .15s; color: #44443f;
+}
+.tab:hover { border-color: #b9b7ac; }
+.tab .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.tab.active { color: #fff; border-color: transparent; }
+.tab.active.l1 { background: #534AB7; }
+.tab.active.l2 { background: #185FA5; }
+.tab.active.l3 { background: #0F6E56; }
+.tab.active.l4 { background: #BA7517; }
+.panel { display: none; animation: fade .25s ease; }
+.panel.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.hdr { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.badge { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; flex-shrink: 0; }
+.hdr h2 { font-size: 19px; font-weight: 600; }
+.hdr .role { font-size: 13px; color: #6b6a64; }
+.access-tag { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; display: inline-block; }
+.section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #8a887f; margin: 26px 0 6px; }
+.hint { font-size: 12px; color: #a5a399; margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; align-items: start; }
+.feat {
+  background: #fff; border: 1px solid #e7e5dd; border-radius: 12px; padding: 13px 15px;
+  cursor: pointer; transition: border-color .15s, box-shadow .15s; user-select: none;
+}
+.feat:hover { border-color: #c3c1b6; box-shadow: 0 1px 4px rgba(0,0,0,.04); }
+.feat.open { border-color: currentColor; }
+.feat-head { display: flex; gap: 11px; align-items: flex-start; }
+.feat .ic { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+.feat-txt { flex: 1; min-width: 0; }
+.feat-txt b { font-weight: 600; font-size: 14px; display: block; color: #1a1a19; }
+.feat-txt span { font-size: 12.5px; color: #6b6a64; }
+.chev { font-size: 13px; color: #b0aea4; transition: transform .2s; flex-shrink: 0; margin-top: 2px; }
+.feat.open .chev { transform: rotate(90deg); }
+.feat-detail { max-height: 0; overflow: hidden; transition: max-height .28s ease; }
+.feat.open .feat-detail { max-height: 400px; }
+.feat-detail-inner { padding: 12px 2px 2px 29px; margin-top: 11px; border-top: 1px dashed #e7e5dd; }
+.feat-detail p { font-size: 13px; color: #55544e; margin-bottom: 8px; }
+.feat-detail ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.feat-detail li { font-size: 12.5px; color: #6b6a64; padding-left: 16px; position: relative; }
+.feat-detail li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.flow { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+.step { display: flex; gap: 14px; }
+.step .rail { display: flex; flex-direction: column; align-items: center; }
+.step .num { width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step .line { width: 2px; flex: 1; background: #e0ded5; margin: 3px 0; }
+.step:last-child .line { display: none; }
+.step .sbody { padding-bottom: 18px; }
+.step .sbody b { font-size: 14px; font-weight: 600; display: block; }
+.step .sbody span { font-size: 13px; color: #6b6a64; }
+.footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #e0ded5; font-size: 12px; color: #9c9a90; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Level pengguna &amp; alur kerja</h1>
+<p class="sub">Website P2MW — Universitas Hang Tuah · rincian fitur dan flow untuk tiap level akun</p>
+
+<div class="tabs" id="tabs">
+  <button class="tab l1 active" data-p="p1"><span class="dot" style="background:#534AB7"></span>Level 1 · Admin</button>
+  <button class="tab l2" data-p="p2"><span class="dot" style="background:#185FA5"></span>Level 2 · Operator</button>
+  <button class="tab l3" data-p="p3"><span class="dot" style="background:#0F6E56"></span>Level 3 · Dosen Pendamping</button>
+  <button class="tab l4" data-p="p4"><span class="dot" style="background:#BA7517"></span>Level 4 · Mahasiswa</button>
+</div>
+
+<!-- LEVEL 1 -->
+<div class="panel active" id="p1" style="color:#534AB7">
+  <div class="hdr">
+    <div class="badge" style="background:#534AB7">&#128274;</div>
+    <div>
+      <h2 style="color:#1a1a19">Admin / Pengelola PT <span class="access-tag" style="background:#EEEDFE;color:#3C3489">Akses penuh</span></h2>
+      <div class="role">BKKA UHT · Kabag Pusat Karir, Kewirausahaan &amp; Inkubator Bisnis</div>
+    </div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Fitur utama</div>
+  <div class="hint">&#128073; Klik tiap kartu untuk melihat rincian</div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-head"><span class="ic">&#128101;</span><div class="feat-txt"><b>Manajemen akun</b><span>Buat, edit, nonaktifkan semua akun</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Kontrol penuh atas seluruh akun sistem — operator, dosen, dan mahasiswa.</p><ul><li>Buat akun manual atau impor massal (CSV) untuk operator &amp; dosen</li><li>Tetapkan role &amp; hak akses tiap pengguna</li><li>Approve pendaftaran akun mahasiswa baru</li><li>Reset password, aktif/nonaktifkan, lihat riwayat login</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#127890;</span><div class="feat-txt"><b>Kelola kategori &amp; kuota</b><span>Atur 6 kategori dan kuota tim</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengatur kategori usaha yang tersedia dan batas jumlah tim.</p><ul><li>Tambah / edit deskripsi &amp; contoh tiap kategori</li><li>Set kuota tim per kategori per periode</li><li>Aktif / nonaktifkan kategori tertentu</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128197;</span><div class="feat-txt"><b>Setting periode &amp; timeline</b><span>Buka/tutup pendaftaran &amp; tenggat</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengatur siklus program tiap tahun beserta tenggat tiap tahap.</p><ul><li>Buat periode P2MW (mis. 2025)</li><li>Atur tanggal buka/tutup: pendaftaran, review, pengumuman, laporan</li><li>Kunci otomatis saat tenggat terlewat</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#9989;</span><div class="feat-txt"><b>Verifikasi akhir proposal</b><span>Tetapkan tim penerima</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Keputusan final atas proposal yang telah lolos review dosen.</p><ul><li>Lihat daftar proposal berstatus "disetujui dosen"</li><li>Tetapkan status: diterima / ditolak / cadangan</li><li>Beri catatan keputusan &amp; publikasikan hasil</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128176;</span><div class="feat-txt"><b>Kelola reward &amp; pendanaan</b><span>Alokasi dana &amp; penghargaan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengelola dana program dan penghargaan tim terbaik.</p><ul><li>Set nominal dana per tim/kategori</li><li>Catat pencairan &amp; status pembayaran</li><li>Tandai tim terbaik &amp; rekap penggunaan anggaran</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128202;</span><div class="feat-txt"><b>Dashboard statistik</b><span>Tim per tahun, kategori, kelulusan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Ringkasan visual seluruh data program secara real-time.</p><ul><li>Grafik tim per tahun &amp; per kategori</li><li>Tingkat kelulusan, jumlah proposal, status laporan</li><li>Filter per periode &amp; export grafik</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128193;</span><div class="feat-txt"><b>Kelola konten sosialisasi</b><span>Materi, video, template</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengelola semua materi edukasi yang tampil di situs.</p><ul><li>Unggah materi (PDF, video, slide sosialisasi)</li><li>Kelola panduan &amp; template proposal</li><li>Atur pengumuman beranda &amp; FAQ</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128228;</span><div class="feat-txt"><b>Export laporan sistem</b><span>Rekap ke Excel / PDF</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menghasilkan laporan resmi untuk pelaporan internal &amp; Dikti.</p><ul><li>Unduh rekap peserta, keuangan, dan hasil</li><li>Format Excel / PDF siap cetak</li><li>Filter per periode / kategori</li></ul></div></div></div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Alur kerja</div>
+  <div class="flow" data-color="#534AB7">
+    <div class="step"><div class="rail"><div class="num">1</div><div class="line"></div></div><div class="sbody"><b>Buka periode P2MW</b><span>Aktifkan pendaftaran &amp; publikasikan timeline</span></div></div>
+    <div class="step"><div class="rail"><div class="num">2</div><div class="line"></div></div><div class="sbody"><b>Set kategori &amp; kuota</b><span>Tentukan 6 kategori dan batas tim</span></div></div>
+    <div class="step"><div class="rail"><div class="num">3</div><div class="line"></div></div><div class="sbody"><b>Monitor pendaftaran</b><span>Pantau jumlah tim &amp; proposal masuk</span></div></div>
+    <div class="step"><div class="rail"><div class="num">4</div><div class="line"></div></div><div class="sbody"><b>Verifikasi tim lolos</b><span>Sahkan hasil review dosen &amp; operator</span></div></div>
+    <div class="step"><div class="rail"><div class="num">5</div><div class="line"></div></div><div class="sbody"><b>Umumkan penerima &amp; reward</b><span>Publikasi tim penerima dan alokasi dana</span></div></div>
+    <div class="step"><div class="rail"><div class="num">6</div><div class="line"></div></div><div class="sbody"><b>Rekap laporan akhir</b><span>Export data untuk pelaporan program</span></div></div>
+  </div>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="panel" id="p2" style="color:#185FA5">
+  <div class="hdr">
+    <div class="badge" style="background:#185FA5">&#9881;&#65039;</div>
+    <div>
+      <h2 style="color:#1a1a19">Operator P2MW <span class="access-tag" style="background:#E6F1FB;color:#0C447C">Kelola data</span></h2>
+      <div class="role">Kasubbag Kewirausahaan · operator harian sistem</div>
+    </div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Fitur utama</div>
+  <div class="hint">&#128073; Klik tiap kartu untuk melihat rincian</div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-head"><span class="ic">&#128221;</span><div class="feat-txt"><b>Input &amp; kelola data tim</b><span>Data peserta, anggota &amp; pembimbing</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menjaga data seluruh tim tetap lengkap dan akurat.</p><ul><li>Daftarkan / edit data tim &amp; anggota</li><li>Pasangkan tim dengan dosen pembimbing</li><li>Verifikasi kelengkapan berkas &amp; status keanggotaan</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128467;&#65039;</span><div class="feat-txt"><b>Kelola jadwal kegiatan</b><span>Workshop, expo, hub, pendampingan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menyusun dan mempublikasikan agenda kegiatan program.</p><ul><li>Buat agenda: workshop, expo, hub, sesi pendampingan</li><li>Set tanggal, lokasi, dan peserta</li><li>Kirim undangan &amp; pengingat otomatis</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128200;</span><div class="feat-txt"><b>Monitoring laporan kemajuan</b><span>Pantau upload berkala tiap tim</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Memastikan setiap tim mengumpulkan laporan tepat waktu.</p><ul><li>Lihat status upload laporan tiap tim</li><li>Tandai terlambat / lengkap</li><li>Ingatkan tim yang belum submit</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#129534;</span><div class="feat-txt"><b>Rekap laporan keuangan</b><span>Kumpulkan &amp; cek laporan dana</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengumpulkan laporan keuangan dari semua tim untuk admin.</p><ul><li>Kumpulkan laporan dana tiap tim</li><li>Cek kelengkapan bukti &amp; nota</li><li>Rekap total penggunaan &amp; teruskan ke admin</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128226;</span><div class="feat-txt"><b>Pengumuman &amp; notifikasi</b><span>Info tenggat &amp; kegiatan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menjadi kanal komunikasi resmi ke pengguna.</p><ul><li>Buat pengumuman ke seluruh / sebagian pengguna</li><li>Notifikasi tenggat, jadwal, dan hasil</li><li>Kirim via sistem &amp; email</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128295;</span><div class="feat-txt"><b>Bantuan akun</b><span>Reset password &amp; troubleshoot</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Membantu pengguna mengatasi kendala teknis.</p><ul><li>Reset password pengguna</li><li>Bantu kendala login / upload berkas</li><li>Catat tiket bantuan</li></ul></div></div></div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Alur kerja</div>
+  <div class="flow" data-color="#185FA5">
+    <div class="step"><div class="rail"><div class="num">1</div><div class="line"></div></div><div class="sbody"><b>Input data peserta</b><span>Daftarkan tim &amp; pasangkan dengan dosen</span></div></div>
+    <div class="step"><div class="rail"><div class="num">2</div><div class="line"></div></div><div class="sbody"><b>Atur jadwal kegiatan</b><span>Susun agenda workshop &amp; pendampingan</span></div></div>
+    <div class="step"><div class="rail"><div class="num">3</div><div class="line"></div></div><div class="sbody"><b>Monitor unggahan laporan</b><span>Cek laporan kemajuan &amp; keuangan masuk</span></div></div>
+    <div class="step"><div class="rail"><div class="num">4</div><div class="line"></div></div><div class="sbody"><b>Rekap &amp; teruskan ke admin</b><span>Rangkum data untuk verifikasi akhir</span></div></div>
+    <div class="step"><div class="rail"><div class="num">5</div><div class="line"></div></div><div class="sbody"><b>Kirim pengumuman</b><span>Sebar notifikasi tenggat &amp; hasil</span></div></div>
+  </div>
+</div>
+
+<!-- LEVEL 3 -->
+<div class="panel" id="p3" style="color:#0F6E56">
+  <div class="hdr">
+    <div class="badge" style="background:#0F6E56">&#128104;&#8205;&#127979;</div>
+    <div>
+      <h2 style="color:#1a1a19">Dosen Pendamping <span class="access-tag" style="background:#E1F5EE;color:#085041">Bimbing &amp; validasi</span></h2>
+      <div class="role">Fokus utama sosialisasi ini · pembimbing tim mahasiswa</div>
+    </div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Fitur utama</div>
+  <div class="hint">&#128073; Klik tiap kartu untuk melihat rincian</div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-head"><span class="ic">&#128101;</span><div class="feat-txt"><b>Daftar tim bimbingan</b><span>Semua tim &amp; progresnya</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Pusat pandang atas semua tim yang didampingi.</p><ul><li>Lihat daftar tim beserta status ringkas</li><li>Ringkasan tiap tim: proposal, laporan, keuangan</li><li>Filter per status / kategori</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128269;</span><div class="feat-txt"><b>Review proposal</b><span>Komentar &amp; catatan revisi</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menelaah proposal tim secara mendetail per bagian.</p><ul><li>Baca proposal per bagian (latar, produk, anggaran)</li><li>Beri komentar &amp; tandai bagian perlu revisi</li><li>Lihat riwayat versi proposal</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#9989;</span><div class="feat-txt"><b>Setujui / tolak proposal</b><span>Validasi sebelum ke admin</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Gerbang persetujuan sebelum proposal naik ke admin.</p><ul><li>Set status: setuju / minta revisi / tolak</li><li>Wajib sertakan alasan keputusan</li><li>Teruskan proposal disetujui ke admin</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128200;</span><div class="feat-txt"><b>Pantau laporan kemajuan</b><span>Perkembangan usaha berkala</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengikuti perkembangan usaha tim sepanjang program.</p><ul><li>Lihat laporan kemajuan berkala tim</li><li>Beri feedback per laporan</li><li>Tandai milestone yang tercapai</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#129534;</span><div class="feat-txt"><b>Validasi laporan keuangan</b><span>Setujui penggunaan dana</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Memastikan dana dipakai sesuai rencana anggaran.</p><ul><li>Cek kesesuaian penggunaan dana vs rencana</li><li>Setujui / minta revisi laporan</li><li>Catat catatan pemeriksaan</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128172;</span><div class="feat-txt"><b>Diskusi dengan tim</b><span>Chat &amp; catatan bimbingan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Ruang komunikasi langsung dengan tim bimbingan.</p><ul><li>Chat / thread per tim</li><li>Lampirkan file &amp; referensi</li><li>Jadwalkan sesi bimbingan</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#127908;</span><div class="feat-txt"><b>Pendampingan presentasi</b><span>Persiapan pitch &amp; expo</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menyiapkan tim tampil di KMI Expo dan pitch.</p><ul><li>Beri masukan materi presentasi</li><li>Checklist kesiapan expo</li><li>Simulasi &amp; latihan presentasi</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#11088;</span><div class="feat-txt"><b>Penilaian &amp; evaluasi</b><span>Skor &amp; rekomendasi</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Memberi penilaian akhir atas kinerja tim.</p><ul><li>Isi rubrik penilaian per kriteria</li><li>Beri skor tiap aspek</li><li>Rekomendasi tim terbaik ke admin</li></ul></div></div></div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Alur kerja</div>
+  <div class="flow" data-color="#0F6E56">
+    <div class="step"><div class="rail"><div class="num">1</div><div class="line"></div></div><div class="sbody"><b>Lihat tim bimbingan</b><span>Buka daftar tim yang ditugaskan</span></div></div>
+    <div class="step"><div class="rail"><div class="num">2</div><div class="line"></div></div><div class="sbody"><b>Review proposal</b><span>Beri feedback &amp; minta revisi bila perlu</span></div></div>
+    <div class="step"><div class="rail"><div class="num">3</div><div class="line"></div></div><div class="sbody"><b>Setujui proposal</b><span>Teruskan proposal final ke admin</span></div></div>
+    <div class="step"><div class="rail"><div class="num">4</div><div class="line"></div></div><div class="sbody"><b>Pantau laporan kemajuan</b><span>Dampingi tim selama usaha berjalan</span></div></div>
+    <div class="step"><div class="rail"><div class="num">5</div><div class="line"></div></div><div class="sbody"><b>Validasi keuangan</b><span>Cek kesesuaian penggunaan dana</span></div></div>
+    <div class="step"><div class="rail"><div class="num">6</div><div class="line"></div></div><div class="sbody"><b>Dampingi presentasi &amp; evaluasi</b><span>Siapkan tim untuk expo, beri penilaian</span></div></div>
+  </div>
+</div>
+
+<!-- LEVEL 4 -->
+<div class="panel" id="p4" style="color:#BA7517">
+  <div class="hdr">
+    <div class="badge" style="background:#BA7517">&#128101;</div>
+    <div>
+      <h2 style="color:#1a1a19">Mahasiswa / Tim <span class="access-tag" style="background:#FAEEDA;color:#633806">Peserta</span></h2>
+      <div class="role">Ketua &amp; anggota tim wirausaha</div>
+    </div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Fitur utama</div>
+  <div class="hint">&#128073; Klik tiap kartu untuk melihat rincian</div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-head"><span class="ic">&#128100;</span><div class="feat-txt"><b>Daftar &amp; buat tim</b><span>Bentuk tim &amp; pilih dosen</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Langkah awal masuk program sebagai tim wirausaha.</p><ul><li>Registrasi akun &amp; lengkapi profil</li><li>Buat tim, tambah anggota via NIM</li><li>Pilih dosen pembimbing</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#127890;</span><div class="feat-txt"><b>Pilih kategori usaha</b><span>1 dari 6 kategori P2MW</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menentukan bidang usaha yang akan dijalankan.</p><ul><li>Pilih 1 dari 6 kategori</li><li>Baca deskripsi &amp; contoh tiap kategori</li><li>Dapat diubah sebelum proposal disubmit</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128221;</span><div class="feat-txt"><b>Susun &amp; unggah proposal</b><span>Isi form &amp; unggah dokumen</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menyusun proposal usaha menggunakan template resmi.</p><ul><li>Isi form proposal per bagian</li><li>Unggah dokumen pendukung</li><li>Simpan draft sebelum submit</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128260;</span><div class="feat-txt"><b>Revisi dari feedback</b><span>Perbaiki sesuai catatan dosen</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Menindaklanjuti masukan dosen atas proposal.</p><ul><li>Lihat komentar dosen per bagian</li><li>Perbaiki bagian yang ditandai</li><li>Submit ulang &amp; lihat riwayat revisi</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128200;</span><div class="feat-txt"><b>Laporan kemajuan berkala</b><span>Unggah progres usaha</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Melaporkan perkembangan usaha di tiap tahap.</p><ul><li>Isi laporan kemajuan tiap tahap</li><li>Unggah foto / bukti progres</li><li>Lihat tenggat pengumpulan</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#129534;</span><div class="feat-txt"><b>Laporan keuangan</b><span>Catat pemasukan &amp; pengeluaran</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mencatat penggunaan dana usaha secara transparan.</p><ul><li>Catat pemasukan &amp; pengeluaran</li><li>Unggah nota / bukti transaksi</li><li>Lihat sisa anggaran</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#128218;</span><div class="feat-txt"><b>Akses materi &amp; workshop</b><span>Materi &amp; jadwal pelatihan</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Mengakses sumber belajar dan kegiatan pelatihan.</p><ul><li>Unduh materi sosialisasi</li><li>Daftar workshop</li><li>Lihat jadwal kegiatan</li></ul></div></div></div>
+    <div class="feat"><div class="feat-head"><span class="ic">&#127942;</span><div class="feat-txt"><b>Daftar expo &amp; hub</b><span>KMI Expo &amp; entrepreneur hub</span></div><span class="chev">&#10095;</span></div><div class="feat-detail"><div class="feat-detail-inner"><p>Ikut serta dalam ajang pameran dan jejaring usaha.</p><ul><li>Daftar KMI Expo &amp; entrepreneur hub</li><li>Unggah materi display produk</li><li>Lihat info &amp; jadwal acara</li></ul></div></div></div>
+  </div>
+  <div class="section-title" style="color:#8a887f">Alur kerja</div>
+  <div class="flow" data-color="#BA7517">
+    <div class="step"><div class="rail"><div class="num">1</div><div class="line"></div></div><div class="sbody"><b>Daftar &amp; buat tim</b><span>Registrasi, undang anggota, pilih dosen</span></div></div>
+    <div class="step"><div class="rail"><div class="num">2</div><div class="line"></div></div><div class="sbody"><b>Pilih kategori &amp; susun proposal</b><span>Isi proposal sesuai template</span></div></div>
+    <div class="step"><div class="rail"><div class="num">3</div><div class="line"></div></div><div class="sbody"><b>Submit ke dosen</b><span>Kirim proposal untuk direview</span></div></div>
+    <div class="step"><div class="rail"><div class="num">4</div><div class="line"></div></div><div class="sbody"><b>Revisi &amp; final</b><span>Perbaiki sampai proposal disetujui</span></div></div>
+    <div class="step"><div class="rail"><div class="num">5</div><div class="line"></div></div><div class="sbody"><b>Jalankan usaha</b><span>Eksekusi rencana, unggah laporan kemajuan &amp; keuangan</span></div></div>
+    <div class="step"><div class="rail"><div class="num">6</div><div class="line"></div></div><div class="sbody"><b>Workshop &amp; presentasi</b><span>Ikut pelatihan, tampil di expo/pitch</span></div></div>
+  </div>
+</div>
+
+<div class="footer">Berdasarkan analisis deck "Sosialisasi Dosen Pendamping P2MW 2025" · Universitas Hang Tuah</div>
+
+<script>
+document.querySelectorAll('.flow').forEach(function(f){
+  var color = f.getAttribute('data-color');
+  f.querySelectorAll('.num').forEach(function(n){ n.style.background = color; });
+});
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    document.getElementById(t.getAttribute('data-p')).classList.add('active');
+  });
+});
+document.querySelectorAll('.feat').forEach(function(card){
+  card.addEventListener('click', function(){
+    card.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
